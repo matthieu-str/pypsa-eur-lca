@@ -108,8 +108,13 @@ class LCA:
     def active(self, c, y):
         return self.n.components[c].get_active_assets(y if self.multi else None)  # built and not retired
 
+    def nyears(self, y):
+        """Modelled fraction of year y (1 for a full year): yearly infrastructure impacts and limits are scaled by it,
+        as capital costs and CO2 limits in PyPSA-Eur, so that all impacts are over the modelled period"""
+        return self.n.snapshot_weightings.generators[self.snapshots(y)].sum() / 8760
+
     def impacts(self, indicator: str, y, parts: list):
-        """Impacts of the system in year y (linear expression of the model), for the given parts"""
+        """Impacts of the system over the modelled period of year y (linear expression of the model), for the given parts"""
         n, m, w = self.n, self.n.model, self.n.snapshot_weightings.generators
         if indicator not in self.tables['Operation']:
             raise KeyError(f'Unknown indicator {indicator}: see the Abbrev column of the abbreviation file')
@@ -123,7 +128,7 @@ class LCA:
         for c, (nom, p) in COMPONENTS.items():
             on = self.active(c, y)
             if 'Infrastructure' in parts:
-                k = self.per_assets('Infrastructure', c)[indicator][on]
+                k = self.per_assets('Infrastructure', c)[indicator][on] * self.nyears(y)
                 k = k[k != 0]
                 variables = m[f'{c}-{nom}'].indexes['name'] if f'{c}-{nom}' in m.variables else []
                 extendable, existing = k.index.intersection(variables), k.index.difference(variables)
@@ -143,6 +148,8 @@ class LCA:
         """
         Yearly impacts of a solved network: for each technology, year, part and impact category, its capacity (active
         in that year) or yearly dispatch, its impact per unit of capacity or dispatch, and its yearly impact.
+        "Yearly" means over the modelled period of each year, as PyPSA's costs and statistics (a full year if the
+        snapshots cover one; e.g., one week in the test configurations: divide by nyears(y) for yearly values).
         Direct emissions are a part of the operation impacts: do not add them up.
         """
         n, w = self.n, self.n.snapshot_weightings.generators
@@ -157,7 +164,8 @@ class LCA:
                     dispatch = n.components[c].dynamic['p0' if c == 'Link' else p].reindex(columns=static.index).fillna(0)
                     quantities['Operation'] = quantities['Direct'] = dispatch.loc[s].mul(w[s], axis=0).sum().where(on, 0)
                 for part, quantity in quantities.items():
-                    impact = self.per_assets(part, c).mul(quantity, axis=0).groupby(static['carrier']).sum()
+                    scores = self.per_assets(part, c) * (self.nyears(y) if part == 'Infrastructure' else 1)
+                    impact = scores.mul(quantity, axis=0).groupby(static['carrier']).sum()
                     results.append(impact.assign(Component=c, Type=part, Year=y,
                                                  Quantity=quantity.abs().groupby(static['carrier']).sum()))
             # Final demands with an LCI dataset (fixed): yearly energy of each Load carrier
@@ -216,7 +224,8 @@ def lca_constraints(n, snapshots, snakemake=None):
                     warnings.warn(f'{part} limit on {indicator} in {y} skipped: constant impacts ({impacts:.4g})')
                     continue
                 k = scale(impacts)
-                m.add_constraints(impacts * k <= value * k, name=f'{part}-limit-{indicator}-{y}')
+                rhs = value * lca.nyears(y)  # yearly limit over the modelled period, as the CO2 limits of PyPSA-Eur
+                m.add_constraints(impacts * k <= rhs * k, name=f'{part}-limit-{indicator}-{y}')
     objective = settings.get('objective', 'cost')
     if objective != 'cost':  # impacts summed over all years, instead of the cost (constants are not allowed)
         years = n.investment_period_weightings['years'] if lca.multi else pd.Series(1, index=lca.years)
