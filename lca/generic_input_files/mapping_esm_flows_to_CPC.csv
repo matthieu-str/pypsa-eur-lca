@@ -9,6 +9,7 @@ oil primary,Crude oil,"['12010: Petroleum oils and oils obtained from bituminous
 methanol,Methanol,"['34139: Other alcohols, phenols, phenol-alcohols, and their halogenated, sulphonated, nitrated or nitrosated derivativ[…]']"
 coal,Coal,"['11010: Hard coal', '1101: Hard coal', '11030: Brown coal', '1103: Brown coal', '110: Coal and peat', '11: Coal and peat']"
 lignite,Lignite,"['11030: Brown coal', '1103: Brown coal', '110: Coal and peat', '11: Coal and peat']"
+uranium,Nuclear fuel (kept in the LCI datasets of nuclear power plants),[]
 solid biomass,Solid biomass,"['31: Wood in the rough', '3191: Other products of wood', '34510: Wood charcoal', '3451: Wood charcoal', '313: Fuel wood, in logs, in billets, in twigs, in faggots or in similar forms', '39281: Wood pellets', '3131: Fuel wood of coniferous wood', '3132: Fuel wood of non-coniferous wood', '31230: Wood in chips or particles', '01919: Forage products, n.e.c.', '3928: Sawdust and wood waste and scrap', '23140: Other cereal grain products (including corn flakes)']"
 non-sequestered HVC,Plastic waste,"['39270: Waste, parings and scrap of plastics']"
 urban central heat,District heating,"['17300: Steam and hot water', '1730: Steam and hot water', '173: Steam and hot water ']"
