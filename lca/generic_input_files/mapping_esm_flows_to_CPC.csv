@@ -25,7 +25,7 @@ urban central river_water heat,River water heat (ambient),[]
 urban central sea_water heat,Sea water heat (ambient),[]
 NH3,Ammonia (CPC categories to be completed),"['34651: Ammonia, anhydrous']"
 kerosene for aviation,Kerosene (accounted in oil),"['3334: Kerosenes', '33371: Kerosene']"
-EV battery,Batteries for electric mobility (kept in LCI datasets),[]
+EV battery,"Electricity at the EV battery (removed from LCI datasets, as produced in the network; vehicles and their batteries are kept)","['17100: Electrical energy', '1710: Electrical energy', '171: Electrical energy']"
 shipping methanol,Methanol for marine freight (accounted in methanol),"['34139: Other alcohols, phenols, phenol-alcohols, and their halogenated, sulphonated, nitrated or nitrosated derivativ[…]']"
 land transport oil,Oil for land transport (accounted in oil),"['33360: Gas oil', '3336: Gas oil', '33370: Fuel oils n.e.c.', '3337: Fuel oils n.e.c.', '33390: Other petroleum oils n.e.c.', '3339: Other petroleum oils n.e.c.', '33311: Motor gasoline']"
 shipping oil,Oil for marine freight (accounted in oil),"['33360: Gas oil', '3336: Gas oil', '33370: Fuel oils n.e.c.', '3337: Fuel oils n.e.c.', '33390: Other petroleum oils n.e.c.', '3339: Other petroleum oils n.e.c.', '33311: Motor gasoline']"
