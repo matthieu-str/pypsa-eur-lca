@@ -154,7 +154,7 @@ waste CHP CC,Operation,"electricity, medium voltage","electricity, from municipa
 battery,Construction,"battery, Li-ion, LiMn2O4, rechargeable","battery production, Li-ion, LiMn2O4, rechargeable","image, remind, message, tiam-ucl"
 home battery (Store),Construction,"battery, Li-ion, LiMn2O4, rechargeable","battery production, Li-ion, LiMn2O4, rechargeable","image, remind, message, tiam-ucl"
 H2 Store,Construction,high pressure hydrogen storage tank,high pressure hydrogen storage tank,"image, remind, message, tiam-ucl"
-gas (Store),Construction,"liquid storage tank, chemicals, organics","liquid storage tank production, chemicals, organics","image, remind, message, tiam-ucl"
+gas (Store),Construction,solution mining,solution mining for geological hydrogen storage,"image, remind, message, tiam-ucl"
 oil (Store),Construction,"liquid storage tank, chemicals, organics","liquid storage tank production, chemicals, organics","image, remind, message, tiam-ucl"
 methanol (Store),Construction,"liquid storage tank, chemicals, organics","liquid storage tank production, chemicals, organics","image, remind, message, tiam-ucl"
 co2 stored (Store),Construction,"liquid storage tank, chemicals, organics","liquid storage tank production, chemicals, organics","image, remind, message, tiam-ucl"
