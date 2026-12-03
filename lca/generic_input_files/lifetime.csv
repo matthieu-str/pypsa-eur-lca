@@ -21,9 +21,9 @@ urban central solar thermal,25,
 urban central geothermal heat (Generator),20,
 CCGT,36,
 OCGT,36,
-coal,40,"No data in ecoinvent dataset: lifetime of PyPSA-Eur (technology-data)"
-lignite,40,"No data in ecoinvent dataset: lifetime of PyPSA-Eur (technology-data)"
-oil,30,Lifetime of the ecoinvent dataset
+coal,,No data in ecoinvent dataset
+lignite,,No data in ecoinvent dataset
+oil,30,
 H2 Fuel Cell,2.686005909,20'000 hours of operation with 0.85 capacity factor
 H2 Electrolysis,,Composition
 H2 Electrolysis plant,20,
